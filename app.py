@@ -6,6 +6,7 @@ import sys
 import os
 import re
 from Agent import MedicalCodingAgent
+from groq_implementation import GroqImplementation
 from PIL import Image, ImageTk
 import time
 import subprocess
@@ -25,7 +26,7 @@ class MediSuiteGUI:
         except:
             pass
             
-        self.agent = MedicalCodingAgent()
+        self.agent = MedicalCodingAgent(llm=GroqImplementation())
         self.agent_output_lock = threading.Lock()
         self.conversation_thread = None
         self.user_input_ready = threading.Event()
@@ -377,7 +378,7 @@ class MediSuiteGUI:
             self.history.config(state=tk.DISABLED)
             
             # Reset agent state
-            self.agent = MedicalCodingAgent()
+            self.agent = MedicalCodingAgent(llm=GroqImplementation())
             self.agent.current_state = "greeting"
             
             # Reset conversation thread
